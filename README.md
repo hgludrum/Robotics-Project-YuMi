@@ -22,7 +22,7 @@ Alla delar konstrueras och byggs av projektgruppen.
 | --- | --- | --- | --- |
 | Gängstångsmatare | Matar fram en gängstång i taget | Klar | Jonathan |
 | Muttermatare | Matar fram en mutter i taget | Pågår | Raina |
-| Mutterdragare | Skruvar på muttern till rätt position | Ny konstruktion pågår | Gustav (första versionen), Jonathan (ny version) |
+| Mutterdragare | Skruvar på muttern till rätt position | Klar | Gustav (första versionen), Jonathan (ny version) |
 | Robot (YuMi IRB 14050) | Hanterar material mellan stationerna och styr arbetsflödet | Pågår | Ludvig, Oscar |
 
 ## Arbetsflöde
