@@ -6,7 +6,7 @@ Projektplan för en automationscell som skruvar på muttrar på gängstänger. P
 
 Cellen ska automatiskt ta en gängstång och skruva på en mutter tills muttern sitter på rätt position.
 
-Positionen är **40 mm från gängstångens ände till mutterns närmaste yta**.
+Positionen är **40 mm ± 2 mm från gängstångens ände till mutterns närmaste yta**.
 
 Projektet ska vara klart i december.
 
