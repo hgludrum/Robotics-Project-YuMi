@@ -1,6 +1,6 @@
 # Projektplan
 
-Projektplan för en automationscell som skruvar på muttrar på gängstänger. Projektet genomförs för Hitachi med en ABB YuMi IRB 14050.
+Projektplan för en automationscell som skruvar på muttrar på gängstänger. Projektet genomförs för Hitachi Energy med en ABB YuMi IRB 14050.
 
 ## Mål
 
