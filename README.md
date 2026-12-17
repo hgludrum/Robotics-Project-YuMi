@@ -1,6 +1,6 @@
 # Robotics-Project-YuMi
 
-A fully automated cell that screws nuts onto threaded rods. The project was carried out for Hitachi using an ABB YuMi IRB 14050.
+A fully automated cell that screws nuts onto threaded rods. The project was carried out for Hitachi Energy using an ABB YuMi IRB 14050.
 
 The cell produces about 3 finished threaded rods per minute and positions the nut at about 40 mm ± 1 mm.
 
