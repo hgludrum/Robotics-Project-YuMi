@@ -1,44 +1,58 @@
 # Robotics-Project-YuMi
 
-Projektplan för en automationscell som skruvar på muttrar på gängstänger. Projektet genomförs för Hitachi med en ABB YuMi IRB 14050.
+A fully automated cell that screws nuts onto threaded rods. The project was carried out for Hitachi using an ABB YuMi IRB 14050.
 
-## Mål
+The cell produces about 3 finished threaded rods per minute and positions the nut at about 40 mm ± 1 mm.
 
-Cellen ska automatiskt ta en gängstång och skruva på en mutter tills muttern sitter på rätt position.
+## Goal
 
-Positionen är **40 mm ± 2 mm från gängstångens ände till mutterns närmaste yta**.
+The cell shall automatically pick up a threaded rod and screw a nut onto it until the nut is in the correct position.
 
-Projektet ska vara klart i december.
+The position is **40 mm ± 2 mm from the end of the threaded rod to the nearest face of the nut**.
 
-## Projektgrupp
+## Project team
 
-Jonathan, Gustav, Ludvig, Oscar och Raina.
+Jonathan, Gustav, Ludvig, Oscar and Raina. The original division of responsibilities and the risk analysis are in the [project plan](PROJEKTPLAN.md) (in Swedish).
 
-## Delsystem och status
+## Subsystems and status
 
-Alla delar konstrueras och byggs av projektgruppen.
 
-| Delsystem | Funktion | Status | Arbete hittills |
+| Subsystem | Function | Status | Work by |
 | --- | --- | --- | --- |
-| Gängstångsmatare | Matar fram en gängstång i taget | Klar | Jonathan |
-| Muttermatare | Matar fram en mutter i taget | Pågår | Raina |
-| Mutterdragare | Skruvar på muttern till rätt position | Klar | Gustav (första versionen), Jonathan (ny version) |
-| Robot (YuMi IRB 14050) | Hanterar material mellan stationerna och styr arbetsflödet | Pågår | Ludvig, Oscar |
+| [Rod feeder](Rodfeeder/README.md) | Feeds one threaded rod at a time | Done | Jonathan |
+| Nut feeder | Feeds one nut at a time | Done | Raina, Jonathan |
+| [Nutrunner](Nutrunner/README.md) | Screws the nut to the correct position | Done | Jonathan |
+| Robot (YuMi IRB 14050) | Handles material between the stations and controls the workflow | Done | Ludvig, Oscar |
+| Electronics | Electrical connections, power system and communication | Done | Ludvig, Oscar |
 
-## Arbetsflöde
 
-1. Gängstångsmataren matar fram en gängstång.
-2. Muttermataren matar fram en mutter.
-2. Roboten hämtar mutter och gängstången till mutterdragaren.
-4. Mutterdragaren skruvar på muttern till 40 mm.
-5. Roboten lämnar den färdiga gängstången på avlämningsplatsen.
+## Workflow
 
-## Risker
+The robot repeats the following cycle:
 
-| Risk | Konsekvens | Åtgärd |
-| --- | --- | --- |
-| Den nya mutterdragaren blir försenad | Integrationen kan inte starta i tid | Prioritera konstruktionen och håll den första versionen tillgänglig som reserv |
-| Muttern gängar snett vid start | Gängstång eller mutter skadas | Testa inriktning och startmoment tidigt |
-| Muttermataren fastnar eller vänder muttern fel | Cellen stannar | Testa mataren med många muttrar i följd innan integration |
-| Positionen 40 mm varierar | Kravet uppfylls inte | Välj en metod för att mäta eller mekaniskt begränsa positionen redan i konceptet |
+1. Picks up a nut at the nut feeder.
+2. Places the nut in the nutrunner.
+3. Picks up a threaded rod at the rod feeder.
+4. Takes the rod to the nutrunner and signals through the digital output `CabinetIO_0_DO1`. The nutrunner then switches motor direction and servo position while the nut is screwed on.
+5. Places the finished threaded rod at the drop-off point.
 
+## Project structure
+
+```
+.
+├── Nutfeeder               Nut feeder
+│   └── cad                 CAD model (STEP)
+├── Nutrunner               Nutrunner
+│   ├── cad                 CAD model (STEP)
+│   ├── docs                Drawings (PDF), NR-000 to NR-501
+│   ├── Nutrunner.ino       Arduino code (nutrunner and rod feeder)
+│   └── README.md
+├── Robot
+│   └── wizard.rapid        RAPID program for the YuMi
+├── Rodfeeder               Rod feeder
+│   ├── cad                 CAD model (STEP)
+│   ├── docs                Drawings (PDF), RF-00 to RF-13
+│   └── README.md
+├── PROJEKTPLAN.md          Original project plan (Swedish)
+└── README.md
+```
