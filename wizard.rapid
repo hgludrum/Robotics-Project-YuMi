@@ -1,0 +1,129 @@
+MODULE Wizard 
+PERS robtarget BeforeRodPickup:=[[259.700927734375, 240.427307128906, 133.314987182617], [0.459502518177032, -0.549580931663513, 0.541578888893127, 0.439898312091827], [0, -3, 2, 0], [83.0434890388362, 9000000000, 9000000000, 9000000000, 9000000000, 9000000000]];
+PERS robtarget RodPickup:=[[310.71435546875, 252.540267944336, 137.328659057617], [0.402370363473892, -0.52595043182373, 0.593226194381714, 0.457773864269257], [0, -3, 2, 0], [83.531801285859, 9000000000, 9000000000, 9000000000, 9000000000, 9000000000]];
+PERS robtarget AfterRodPickup:=[[313.817810058594, 254.881561279297, 229.071624755859], [0.457873851060867, -0.549065172672272, 0.547643601894379, 0.434701561927795], [0, -3, 2, 0], [87.1115685263013, 9000000000, 9000000000, 9000000000, 9000000000, 9000000000]];
+PERS robtarget Home:=[[-3.55679726600647, -16.3382320404053, 995.767028808594], [0.782764136791229, 0.0248130057007074, 0.050776157528162, -0.619747042655945], [0, 1, 0, 6], [-70.5288849513917, 9000000000, 9000000000, 9000000000, 9000000000, 9000000000]];
+PERS robtarget BeforeScrewing:=[[388.39306640625, 16.4512023925781, 228.949432373047], [0.496256053447723, 0.503711640834808, 0.496287852525711, 0.503689229488373], [0, -2, -1, 0], [87.571669417573, 9000000000, 9000000000, 9000000000, 9000000000, 9000000000]];
+PERS robtarget Screwing:=[[391.523559570313, 14.0065469741821, 171.611663818359], [0.483268022537231, -0.494668692350388, 0.523220300674438, -0.497991412878036], [0, -2, 1, 0], [81.5136038323478, 9000000000, 9000000000, 9000000000, 9000000000, 9000000000]];
+PERS robtarget RodDropOff:=[[178.85725402832, 11.4508848190308, 121.823356628418], [0.00570398336276412, -0.715526223182678, -0.698413729667664, 0.0144216679036617], [0, -2, -1, 1], [87.993128152923, 9000000000, 9000000000, 9000000000, 9000000000, 9000000000]];
+PERS robtarget BeforeBeforeScrewing:=[[359.273132324219, 130.643005371094, 243.384338378906], [0.60490757226944, -0.636125683784485, 0.335893094539642, -0.341477364301682], [0, -2, 1, 0], [87.5865467912597, 9000000000, 9000000000, 9000000000, 9000000000, 9000000000]];
+PERS robtarget Shake1:=[[105.42350769043, -386.742279052734, 148.820770263672], [0.16087993979454, 0.263432860374451, -0.657020330429077, 0.68778270483017], [-1, -2, 1, 0], [145.858710740368, 9000000000, 9000000000, 9000000000, 9000000000, 9000000000]];
+PERS robtarget Shake2:=[[102.473976135254, -384.516906738281, 136.620223999023], [0.241536781191826, 0.1633141040802, 0.71591579914093, -0.634391903877258], [-1, -2, 1, 0], [145.975690367337, 9000000000, 9000000000, 9000000000, 9000000000, 9000000000]];
+PERS robtarget BeforeBeforeScrewing2:=[[391.727508544922, 97.0859375, 277.93505859375], [0.521464765071869, 0.486797034740448, 0.459648549556732, 0.528986155986786], [0, 0, 1, 1], [78.7798389579724, 9000000000, 9000000000, 9000000000, 9000000000, 9000000000]];
+PERS robtarget BeforeNutPickup:=[[286.877624511719, -107.087387084961, 114.00065612793], [0.0000263054462266155, -0.0163742322474718, 0.9998659491539, 5.95251172796907e-8], [0, -2, 2, 1], [81.9148279596042, 9000000000, 9000000000, 9000000000, 9000000000, 9000000000]];
+PERS robtarget BeforePlaceNut:=[[357.165985107422, 20.5729713439941, 139.156814575195], [0.00000214004671761359, -0.0249452386051416, 0.999688804149628, -0.0000093527705757879], [0, -2, 2, 1], [89.3373421638927, 9000000000, 9000000000, 9000000000, 9000000000, 9000000000]];
+PERS robtarget PlaceNutCal:=[[356.133941650391, 20.0082759857178, 124.130111694336], [0.00000614538839727174, 0.00100609671790153, 0.999999463558197, -0.000186094417585991], [0, -2, 2, 1], [89.3192556277391, 9000000000, 9000000000, 9000000000, 9000000000, 9000000000]];
+VAR num ZOffset;
+VAR num YOffset;
+VAR num XOffset;
+VAR num Number1;
+PROC main()
+WizMain;
+ENDPROC
+PROC OffsetY()
+VAR robtarget DontManuallyAssignMe;
+    DontManuallyAssignMe := Offs(CRobT(), 0, YOffset, 0);
+    MoveL DontManuallyAssignMe, v1000, fine, wi_tGripper;
+ENDPROC
+PROC RotateJointRel(num joint_num, num deg_delta, speeddata v_spd, zonedata z_zone, PERS tooldata t_tool \PERS wobjdata w_obj)
+VAR jointtarget jt;
+    jt := CJointT();
+    TEST joint_num
+    CASE 1: jt.robax.rax_1 := jt.robax.rax_1 + deg_delta;
+    CASE 2: jt.robax.rax_2 := jt.robax.rax_2 + deg_delta;
+    CASE 3: jt.robax.rax_3 := jt.robax.rax_3 + deg_delta;
+    CASE 4: jt.robax.rax_4 := jt.robax.rax_4 + deg_delta;
+    CASE 5: jt.robax.rax_5 := jt.robax.rax_5 + deg_delta;
+    CASE 6: jt.robax.rax_6 := jt.robax.rax_6 + deg_delta;
+    ENDTEST
+    IF              Present(w_obj)              THEN
+        MoveAbsJ jt, v_spd, z_zone, t_tool \WObj:=w_obj;
+    ELSE
+        MoveAbsJ jt, v_spd, z_zone, t_tool;
+    ENDIF
+ENDPROC
+PROC OffsetZ()
+VAR robtarget DontManuallyAssignMe;
+    DontManuallyAssignMe :=  Offs(CRobT(), 0, 0, ZOffset);
+    MoveL DontManuallyAssignMe, v1000, fine, wi_tGripper;
+ENDPROC
+PROC PlaceNut()
+    MoveJ BeforePlaceNut, v500, fine, wi_tGripper;
+    RotateJointRel 6, 3, v1000, fine, wi_tGripper;
+    XOffset := -1;
+    OffsetX;
+    YOffset := -1.5;
+    OffsetY;
+    ZOffset := -30;
+    OffsetZ;
+    g_GripOut;
+    g_Stop;
+    ZOffset := 100;
+    OffsetZ;
+ENDPROC
+PROC PickupNut()
+    RotateJointRel 6, 180, v1000, fine, wi_tGripper;
+    g_GripOut;
+    g_Stop;
+    MoveJ BeforeNutPickup, v500, fine, wi_tGripper;
+    XOffset := -3.5;
+    OffsetX;
+    YOffset := 7;
+    OffsetY;
+    ZOffset := -47;
+    OffsetZ;
+    g_GripIn;
+    ZOffset := 20;
+    OffsetZ;
+ENDPROC
+PROC PickupRod()
+    g_GripOut;
+    g_Stop;
+    MoveJ BeforeRodPickup, v1000, fine, wi_tGripper;
+    YOffset := 9.5;
+    OffsetY;
+    g_GripIn;
+    ZOffset := 120;
+    OffsetZ;
+    RotateJointRel 6, -180, v1000, fine, wi_tGripper;
+ENDPROC
+PROC ScrewScrewing()
+    MoveL BeforeScrewing, v500, fine, wi_tGripper;
+    YOffset := -2.5;
+    OffsetY;
+    XOffset := 2;
+    OffsetX;
+    ZOffset := -60;
+    OffsetZ;
+    SetDO CabinetIO_0_DO1, 1;
+    WaitTime 3.5;
+    ZOffset := 0.5;
+    OffsetZ;
+    WaitTime 5;
+    SetDO CabinetIO_0_DO1, 0;
+    ZOffset := 100;
+    OffsetZ;
+ENDPROC
+PROC OffsetX()
+VAR robtarget DontManuallyAssignMe;
+    DontManuallyAssignMe := Offs(CRobT(), XOffset, 0, 0);
+    MoveL DontManuallyAssignMe, v1000, fine, wi_tGripper;
+ENDPROC
+PROC Dropoff()
+    MoveJ RodDropOff, v1000, fine, wi_tGripper;
+    g_GripOut;
+    g_Stop;
+ENDPROC
+PROC WizMain()
+    WHILE TRUE DO
+        g_GripOut;
+        g_Stop;
+        MoveJ BeforeScrewing, v1000, fine, wi_tGripper;
+        PickupNut;
+        PlaceNut;
+        PickupRod;
+        ScrewScrewing;
+        Dropoff;
+    ENDWHILE
+ENDPROC
+ENDMODULE
