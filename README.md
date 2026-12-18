@@ -50,7 +50,8 @@ The robot repeats the following cycle:
 │   ├── Nutrunner.ino       Arduino code (nutrunner and rod feeder)
 │   └── README.md
 ├── Robot
-│   └── wizard.rapid        RAPID program for the YuMi
+│   ├── wizard.rapid        RAPID program for the YuMi
+│   └── README.md
 ├── Rodfeeder               Rod feeder
 │   ├── cad                 CAD model (STEP)
 │   ├── docs                Drawings (PDF), RF-00 to RF-13
