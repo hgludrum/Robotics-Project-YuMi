@@ -20,7 +20,7 @@ Jonathan, Gustav, Ludvig, Oscar and Raina. The original division of responsibili
 | Subsystem | Function | Status | Work by |
 | --- | --- | --- | --- |
 | [Rod feeder](Rodfeeder/README.md) | Feeds one threaded rod at a time | Done | Jonathan |
-| [Nut feeder](Nutfeeder/README.md) | Feeds one nut at a time | Done | Raina, Jonathan |
+| [Nut feeder](Nutfeeder/README.md) | Feeds one nut at a time | Done | Raina, (Jonathan) |
 | [Nutrunner](Nutrunner/README.md) | Screws the nut to the correct position | Done | Jonathan |
 | Robot (YuMi IRB 14050) | Handles material between the stations and controls the workflow | Done | Ludvig, Oscar |
 | Electronics | Electrical connections, power system and communication | Done | Ludvig, Oscar |
